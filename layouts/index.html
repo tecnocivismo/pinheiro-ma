@@ -1,0 +1,82 @@
+{{ define "main" }}
+<div class="wrap"><section class="view on" id="v-home">
+  <div class="hero">
+    <div>
+      <div class="kicker">Painel da cidade</div>
+      <h2 id="manchete">Carregando os problemas…</h2>
+      <p>Cada problema tem foto, endereço e uma história pública: quem reportou, quando a prefeitura foi avisada, se a Câmara já cobrou e se alguém resolveu. Escolha um ponto no mapa ou um caso na lista para ver a ficha completa.</p>
+    </div>
+    <div class="nums">
+      <div><b id="c-total">—</b><span>Problemas</span></div>
+      <div><b id="c-notif">—</b><span>Notificados</span></div>
+      <div><b id="c-resolv">—</b><span>Resolvidos</span></div>
+      <div><b id="c-cam">—</b><span>Com indicação na Câmara</span></div>
+    </div>
+  </div>
+
+  <div class="cols">
+    <aside>
+      <h3 class="sec">Últimos relatos</h3>
+      <p class="sec-sub">Filtre por categoria, bairro ou situação.</p>
+      <div class="filters">
+        <select id="f-cat" aria-label="Categoria">
+          <option value="">Todas as categorias</option>
+          <option>Infraestrutura</option><option>Educação</option><option>Saúde</option><option>Saneamento</option>
+          <option>Iluminação</option><option>Segurança</option><option>Meio Ambiente</option><option>Outros</option>
+        </select>
+        <select id="f-bairro" aria-label="Bairro">
+          <option value="">Todos os bairros</option>
+        </select>
+      </div>
+      <div class="filters" id="f-status" role="group" aria-label="Situação">
+        <button class="chip on" data-s="" type="button">Todos</button>
+        <button class="chip" data-s="nao" type="button">Não notificado</button>
+        <button class="chip" data-s="notif" type="button">Notificado</button>
+        <button class="chip" data-s="resolvido" type="button">Resolvido</button>
+      </div>
+      <div class="filters">
+        <button class="chip" id="f-cam" data-cam="1" type="button" aria-pressed="false">Só com indicação na Câmara</button>
+      </div>
+      <div class="filters">
+        <select id="f-ord" aria-label="Ordenação">
+          <option value="recentes">Mais recentes</option>
+          <option value="antigos">Mais antigos</option>
+        </select>
+        <button class="chip" id="btn-csv" type="button">Baixar CSV</button>
+      </div>
+      <p class="sec-sub" id="lista-status">Carregando…</p>
+      <div class="list" id="lista"></div>
+    </aside>
+
+    <div>
+      <div class="section-line">
+        <h3 class="sec">Mapa da cidade</h3>
+        <label class="toggle"><input type="checkbox" id="toggle-acoes"> mostrar ações da prefeitura</label>
+      </div>
+      <p class="sec-sub">Pinos coloridos pela situação. Quadradinho azul = indicação de vereador.</p>
+      <div class="mapbox">
+        <div id="mapa-main"></div>
+        <div class="mapcap"><span>Pinheiro · MA</span><span>Arraste para explorar · clique no pino</span></div>
+      </div>
+      <div class="legend">
+        <span><i style="background:var(--nao)"></i>Não notificado</span>
+        <span><i style="background:var(--notif)"></i>Notificado</span>
+        <span><i style="background:var(--resolv)"></i>Resolvido</span>
+        <span><i class="sq" style="background:var(--cam)"></i>Indicação na Câmara</span>
+        <span><i class="sq" style="background:var(--cam);border-radius:50%"></i>Ação da prefeitura</span>
+      </div>
+
+      <div class="bairros">
+        <h3 class="sec">Bairros em números</h3>
+        <p class="sec-sub">Barra vermelha: problemas abertos. Verde: já resolvidos.</p>
+        <div id="bairros"></div>
+      </div>
+    </div>
+  </div>
+</section></div>
+{{ end }}
+
+{{ define "scripts" }}
+<script src="/js/map.js"></script>
+<script src="/js/painel.js"></script>
+{{ end }}

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mapa-cidadao.sivaldodavi.com.br/sitemap.xml
+Sitemap: https://mapa-cidadao.sivaldodavi.com.br/sitemap-casos.xml

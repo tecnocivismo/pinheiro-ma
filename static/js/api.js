@@ -1,0 +1,104 @@
+/* Utilitários compartilhados do Mapa Cidadão. */
+window.MC = (function () {
+  var STATUS = {
+    nao: { l: "Não notificado", st: "st-nao", bg: "bg-nao", color: "#d2432a", text: "#fff" },
+    notif: { l: "Notificado", st: "st-notif", bg: "bg-notif", color: "#dd9415", text: "#1c1a16" },
+    resolvido: { l: "Resolvido", st: "st-resolvido", bg: "bg-resolvido", color: "#2d7650", text: "#fff" }
+  };
+
+  var EMOJI = {
+    "Infraestrutura": "🕳️", "Educação": "🏫", "Saúde": "🏥", "Saneamento": "🚰",
+    "Iluminação": "💡", "Segurança": "🚸", "Meio Ambiente": "🌳", "Outros": "📍"
+  };
+
+  var LEIS = window.MC_LEIS || "https://leis.sivaldodavi.com.br";
+
+  function getJSON(url) {
+    return fetch(url, { headers: { Accept: "application/json" } }).then(function (r) {
+      if (!r.ok) {
+        var e = new Error("HTTP " + r.status);
+        e.status = r.status;
+        throw e;
+      }
+      return r.json();
+    });
+  }
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function fmtData(iso) {
+    if (!iso) return "";
+    var p = String(iso).slice(0, 10).split("-");
+    if (p.length !== 3) return iso;
+    return p[2] + "/" + p[1] + "/" + p[0];
+  }
+
+  function dataLocal(iso) {
+    var p = String(iso).slice(0, 10).split("-");
+    return new Date(+p[0], +p[1] - 1, +p[2]);
+  }
+
+  function diasDesde(iso) {
+    if (!iso) return 0;
+    var hoje = new Date();
+    hoje.setHours(0, 0, 0, 0);
+    return Math.max(0, Math.round((hoje - dataLocal(iso)) / 86400000));
+  }
+
+  function status(s) { return STATUS[s] || STATUS.nao; }
+
+  function catEmoji(c) { return EMOJI[c] || "📍"; }
+
+  function casoUrl(codigo) { return "/caso/" + encodeURIComponent(codigo) + "/"; }
+
+  function leisUrl(slug) {
+    if (!slug) return LEIS + "/proposicoes/";
+    return LEIS + "/proposicoes/" + encodeURIComponent(slug) + "/";
+  }
+
+  function estadoOficio(o) {
+    if (o.resposta_data) return { key: "ok", label: "Respondido", color: "#2d7650" };
+    if (o.dias > o.prazo_dias) return { key: "atraso", label: "Sem resposta · prazo vencido", color: "#d2432a" };
+    return { key: "aguard", label: "Aguardando resposta", color: "#dd9415" };
+  }
+
+  function shareWhatsApp(url, texto) {
+    var t = encodeURIComponent((texto ? texto + " " : "") + url);
+    window.open("https://wa.me/?text=" + t, "_blank", "noopener");
+  }
+
+  function copiar(texto) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(texto).catch(function () {
+        window.prompt("Copie o link:", texto);
+      });
+    }
+    window.prompt("Copie o link:", texto);
+    return Promise.resolve();
+  }
+
+  function compartilhar(url, texto) {
+    if (navigator.share) {
+      navigator.share({ title: "Mapa Cidadão Pinheiro", text: texto, url: url }).catch(function () {});
+    } else {
+      shareWhatsApp(url, texto);
+    }
+  }
+
+  function setRodapeData(iso) {
+    var el = document.getElementById("rodape-data");
+    if (el) el.textContent = fmtData(iso) || "—";
+  }
+
+  return {
+    STATUS: STATUS, LEIS: LEIS,
+    getJSON: getJSON, esc: esc, fmtData: fmtData, diasDesde: diasDesde,
+    status: status, catEmoji: catEmoji, casoUrl: casoUrl, leisUrl: leisUrl,
+    estadoOficio: estadoOficio, shareWhatsApp: shareWhatsApp, copiar: copiar,
+    compartilhar: compartilhar, setRodapeData: setRodapeData
+  };
+})();

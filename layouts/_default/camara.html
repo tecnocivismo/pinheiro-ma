@@ -1,0 +1,20 @@
+{{ define "main" }}
+<div class="wrap"><section class="view on" id="v-camara">
+  <div class="kicker">Poder legislativo · Câmara Municipal</div>
+  <h2 class="page-title">Indicações de vereadores</h2>
+  <p class="sec-sub" style="font-size:16px;max-width:60ch">Indicações de vereadores sobre problemas mapeados, com o texto original no site de leis. Uma indicação é um pedido ao Executivo: ela não mostra, sozinha, se o problema foi atendido. Por isso exibimos apenas o andamento que aparece nos registros.</p>
+  <div class="kpi-row">
+    <div><b id="k1">—</b><span>Indicações vinculadas</span></div>
+    <div><b id="k2">—</b><span>Ainda sem solução</span></div>
+  </div>
+  <p class="sec-sub" id="cam-status">Carregando…</p>
+  <div class="tablewrap"><table class="ledger">
+    <thead><tr><th>Problema</th><th>Vereador</th><th>Indicação</th><th>Situação atual</th><th>Documento</th></tr></thead>
+    <tbody id="tb-cam"></tbody>
+  </table></div>
+</section></div>
+{{ end }}
+
+{{ define "scripts" }}
+<script src="/js/camara.js"></script>
+{{ end }}

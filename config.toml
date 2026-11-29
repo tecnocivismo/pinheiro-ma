@@ -1,0 +1,15 @@
+baseURL = "https://mapa-cidadao.sivaldodavi.com.br/"
+locale = "pt-BR"
+title = "Mapa Cidadão Pinheiro"
+
+disableKinds = ["taxonomy", "term", "rss"]
+
+[params]
+  descricao = "Mapa colaborativo dos problemas urbanos de Pinheiro/MA: cada caso com foto, localização, ofícios enviados, indicações da Câmara e ações da prefeitura."
+  leisBase = "https://leis.sivaldodavi.com.br"
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      hardWraps = true
+      unsafe = true

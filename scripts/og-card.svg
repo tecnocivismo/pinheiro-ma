@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <pattern id="grade" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M60 0H0V60" fill="none" stroke="#1c1a16" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="#f2ecdf"/>
+  <rect width="1200" height="630" fill="url(#grade)"/>
+  <rect width="1200" height="14" fill="#1c1a16"/>
+
+  <g transform="translate(80,82) scale(2.5)">
+    <path d="M24 2C15 2 8 9 8 18c0 12 16 28 16 28s16-16 16-28C40 9 33 2 24 2z" fill="#d2432a"/>
+    <rect x="17" y="10" width="14" height="14" fill="#faf6ec"/>
+    <path d="M17 17h14M24 10v14" stroke="#1c1a16" stroke-width="1.3"/>
+    <circle cx="24" cy="17" r="2.4" fill="#2d7650"/>
+  </g>
+
+  <text x="228" y="172" font-family="Liberation Serif, Georgia, serif" font-size="92" font-weight="bold" fill="#1c1a16" letter-spacing="-3">Mapa <tspan fill="#d2432a" font-style="italic" font-weight="normal">Cidadão</tspan></text>
+  <text x="232" y="218" font-family="Liberation Mono, monospace" font-size="25" font-weight="bold" fill="#6b6457" letter-spacing="6">PINHEIRO · MARANHÃO</text>
+
+  <text x="80" y="360" font-family="Liberation Serif, Georgia, serif" font-size="44" font-style="italic" fill="#1c1a16">Mapeie, cobre, resolva. A cidade visível para todos.</text>
+
+  <g font-family="Liberation Mono, monospace" font-size="21" font-weight="bold" letter-spacing="1.5">
+    <rect x="80" y="410" width="325" height="58" fill="#faf6ec" stroke="#d2432a" stroke-width="3"/>
+    <text x="100" y="447" fill="#d2432a">NÃO NOTIFICADO</text>
+    <rect x="427" y="410" width="225" height="58" fill="#faf6ec" stroke="#dd9415" stroke-width="3"/>
+    <text x="447" y="447" fill="#8a5a00">NOTIFICADO</text>
+    <rect x="674" y="410" width="210" height="58" fill="#faf6ec" stroke="#2d7650" stroke-width="3"/>
+    <text x="694" y="447" fill="#2d7650">RESOLVIDO</text>
+    <rect x="906" y="410" width="214" height="58" fill="#faf6ec" stroke="#2453a0" stroke-width="3"/>
+    <text x="926" y="447" fill="#2453a0">NA CÂMARA</text>
+  </g>
+
+  <line x1="80" y1="530" x2="1120" y2="530" stroke="#1c1a16" stroke-width="3"/>
+  <text x="80" y="578" font-family="Liberation Mono, monospace" font-size="21" fill="#6b6457"><tspan fill="#1c1a16" font-weight="bold">Problemas, indicações e ações</tspan> em um só lugar</text>
+  <text x="1120" y="578" text-anchor="end" font-family="Liberation Mono, monospace" font-size="21" fill="#6b6457">mapa-cidadao.sivaldodavi.com.br</text>
+</svg>

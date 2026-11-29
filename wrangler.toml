@@ -1,0 +1,16 @@
+# Cloudflare Pages — bindings do projeto.
+# Troque database_id pelo ID real do D1 e bucket_name pelo bucket R2.
+# Nenhuma chave/token deve ser colocada aqui.
+
+name = "mapa-cidadao"
+compatibility_date = "2026-11-01"
+pages_build_output_dir = "public"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "mapa-cidadao"
+database_id = "SUBSTITUA_PELO_DATABASE_ID"
+
+[[r2_buckets]]
+binding = "FOTOS"
+bucket_name = "mapa-cidadao-fotos"

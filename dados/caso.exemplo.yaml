@@ -1,0 +1,72 @@
+# Modelo de caso para scripts/publicar.py
+# Copie este arquivo, renomeie para dados/casos/MC-0009.yaml e ajuste os campos.
+# Campos com # no início são opcionais; descomente o que for usar.
+
+codigo: MC-0009
+titulo: "Título curto do problema"
+categoria: "Infraestrutura"   # Infraestrutura | Educação | Saúde | Saneamento | Iluminação | Segurança | Meio Ambiente | Outros
+bairro: "Centro"
+latitude: -2.5206
+longitude: -45.0821
+afeta: "Escola, posto, via principal…"
+status: "nao"                 # nao | notif | resolvido
+data_relato: "2026-11-28"
+# data_resolucao: "2026-12-10"
+apoios: 0
+publicado: 1
+
+descricao: |
+  Descreva o problema em uma ou duas frases, com o que a foto mostra
+  e por que ele importa para quem mora perto.
+
+# Fotos: os arquivos são limpos (EXIF removido), comprimidos e enviados ao R2.
+# fotos:
+#   - arquivo: fotos/antes.jpg
+#     tipo: antes              # antes | depois
+#     data_foto: "2026-11-28"
+#   - arquivo: fotos/depois.jpg
+#     tipo: depois
+#     data_foto: "2026-12-10"
+
+# Linha do tempo
+# eventos:
+#   - data: "2026-11-28"
+#     tipo: reportado          # reportado | notificado | resposta | indicacao | acao | resolvido | reincidencia
+#     descricao: "Relato aberto com foto e localização."
+#   - data: "2026-12-02"
+#     tipo: notificado
+#     descricao: "Ofício enviado à Secretaria de Obras."
+#     oficio_protocolo: "OF-1400/2026"
+
+# Ofícios enviados
+# oficios:
+#   - protocolo: "OF-1400/2026"
+#     orgao: "Secretaria de Obras"
+#     esfera: municipal        # municipal | estadual | federal
+#     data_envio: "2026-12-02"
+#     prazo_dias: 30
+#     # resposta_data: "2026-12-20"
+#     # resposta_texto: "Resposta da secretaria…"
+
+# Ações da prefeitura
+# acoes:
+#   - titulo: "Operação tapa-buraco"
+#     esfera: municipal
+#     tipo: "Obra e manutenção"
+#     status: andamento        # concluida | andamento | anunciada
+#     data: "2026-12-05"
+#     fato: "O que foi feito, segundo a fonte oficial."
+#     fonte_nome: "Diário oficial"
+#     fonte_url: "https://…"
+#     versao_prefeitura: "O que a prefeitura diz."
+#     proximos_passos: "O que falta."
+
+# Opiniões de moradores (sempre com fonte)
+# opinioes:
+#   - texto: "Moradores disseram que o trecho melhorou."
+#     data: "2026-12-06"
+#     fonte_url: "https://…"
+#     acao_titulo: "Operação tapa-buraco"   # opcional: amarra a opinião à ação
+
+# Vínculos com indicações reais (ids de materia)
+# materias: [123, 456]
