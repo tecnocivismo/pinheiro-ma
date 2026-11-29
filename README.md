@@ -38,7 +38,7 @@ API + Functions (precisa do Wrangler e dos bindings):
 npx wrangler pages dev public --d1 DB --r2 FOTOS
 ```
 
-O `wrangler.toml` é a fonte de verdade dos bindings: o que estiver só no painel do Pages é sobrescrito a cada deploy. Ele já traz o `database_id` real do D1; o bloco do R2 fica comentado até o bucket existir. Nenhuma chave ou token vai no repositório.
+O `wrangler.toml` é a fonte de verdade dos bindings: o que estiver só no painel do Pages é sobrescrito a cada deploy. Ele já traz o `database_id` real do D1 e o bucket R2 `mapa-cidadao` na binding `FOTOS`. Nenhuma chave ou token vai no repositório.
 
 ## Banco e seed de exemplo
 

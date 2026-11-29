@@ -12,8 +12,6 @@ binding = "DB"
 database_name = "mapa-cidadao"
 database_id = "3257a056-5674-4556-91f5-34bc608d6f42"
 
-# Descomente quando o bucket existir no R2 (R2 Object Storage → Create bucket).
-# Sem ele, /api/mapa/fotos/:id responde 500 e os casos ficam sem foto.
-# [[r2_buckets]]
-# binding = "FOTOS"
-# bucket_name = "mapa-cidadao-fotos"
+[[r2_buckets]]
+binding = "FOTOS"
+bucket_name = "mapa-cidadao"

@@ -203,7 +203,7 @@ def main():
     ap.add_argument("yaml", help="arquivo YAML do caso")
     ap.add_argument("--local", action="store_true", help="executa no D1 local do wrangler em vez do remoto")
     ap.add_argument("--db", default=os.environ.get("MAPA_DB", "mapa-cidadao"))
-    ap.add_argument("--bucket", default=os.environ.get("MAPA_BUCKET", "mapa-cidadao-fotos"))
+    ap.add_argument("--bucket", default=os.environ.get("MAPA_BUCKET", "mapa-cidadao"))
     ap.add_argument("--wrangler", default=os.environ.get("WRANGLER", "npx wrangler"))
     ap.add_argument("--dry-run", action="store_true", help="mostra os comandos e o SQL sem executar")
     args = ap.parse_args()
