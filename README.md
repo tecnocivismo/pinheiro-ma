@@ -38,7 +38,7 @@ API + Functions (precisa do Wrangler e dos bindings):
 npx wrangler pages dev public --d1 DB --r2 FOTOS
 ```
 
-Para o `wrangler.toml`, troque `database_id` pelo ID real do D1 e ajuste `bucket_name` do R2. Nenhuma chave ou token vai no repositório.
+O `wrangler.toml` é a fonte de verdade dos bindings: o que estiver só no painel do Pages é sobrescrito a cada deploy. Ele já traz o `database_id` real do D1; o bloco do R2 fica comentado até o bucket existir. Nenhuma chave ou token vai no repositório.
 
 ## Banco e seed de exemplo
 
@@ -111,7 +111,7 @@ O card do site é gerado a partir de `scripts/og-card.svg`:
 - Build command: `hugo --minify`
 - Output directory: `public`
 - Variável `HUGO_VERSION=0.170.1`
-- Bindings do projeto: `DB` (D1 `mapa-cidadao`) e `FOTOS` (R2)
+- Bindings do projeto: `DB` (D1 `mapa-cidadao`) e `FOTOS` (R2) — declarados no `wrangler.toml`, não no painel
 
 O domínio previsto é `mapa-cidadao.sivaldodavi.com.br`; o DNS é configurado no painel do Cloudflare, fora deste repositório.
 

@@ -1,6 +1,7 @@
 # Cloudflare Pages — bindings do projeto.
-# Troque database_id pelo ID real do D1 e bucket_name pelo bucket R2.
 # Nenhuma chave/token deve ser colocada aqui.
+# Este arquivo é a fonte de verdade dos bindings: bindings criados só no painel
+# são sobrescritos a cada deploy.
 
 name = "mapa-cidadao"
 compatibility_date = "2026-11-01"
@@ -9,8 +10,10 @@ pages_build_output_dir = "public"
 [[d1_databases]]
 binding = "DB"
 database_name = "mapa-cidadao"
-database_id = "SUBSTITUA_PELO_DATABASE_ID"
+database_id = "3257a056-5674-4556-91f5-34bc608d6f42"
 
-[[r2_buckets]]
-binding = "FOTOS"
-bucket_name = "mapa-cidadao-fotos"
+# Descomente quando o bucket existir no R2 (R2 Object Storage → Create bucket).
+# Sem ele, /api/mapa/fotos/:id responde 500 e os casos ficam sem foto.
+# [[r2_buckets]]
+# binding = "FOTOS"
+# bucket_name = "mapa-cidadao-fotos"
