@@ -44,6 +44,14 @@ O `wrangler.toml` é a fonte de verdade dos bindings: o que estiver só no paine
 
 O seed cria os 8 casos do mockup, ofícios, ações, opiniões e vínculos de exemplo com indicações reais (somente nas tabelas `mapa_*`; as tabelas de leis não são alteradas).
 
+Em um banco novo, crie as tabelas antes do seed (o script é idempotente):
+
+```bash
+npx wrangler d1 execute mapa-cidadao --remote --file=sql/schema.sql
+```
+
+Depois carregue os exemplos:
+
 ```bash
 # remoto
 npx wrangler d1 execute mapa-cidadao --remote --file=sql/seed_exemplo.sql
