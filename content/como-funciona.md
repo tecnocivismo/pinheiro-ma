@@ -1,6 +1,6 @@
 ---
 title: "Como funciona"
-description: "O que é o Mapa Cidadão, de onde vêm os casos, como ler cada ficha e por que não há envio de relatos pelo site."
+description: "O que é o Mapa Cidadão, de onde vêm os casos, como ler cada ficha e como enviar um relato."
 ---
 
 O **Mapa Cidadão** reúne, em um só lugar, os problemas urbanos de Pinheiro/MA: buracos, iluminação, saneamento, saúde, escolas e o que mais aparecer no caminho. Cada caso tem foto, localização e uma história pública — quem registrou, quando a prefeitura foi avisada, se a Câmara já cobrou e se alguém resolveu.
@@ -9,7 +9,7 @@ Não temos vínculo oficial com a prefeitura nem com a Câmara. O projeto é ind
 
 ## De onde vêm os casos
 
-Os casos são levantados e cadastrados **manualmente pela equipe do projeto**, a partir de registros públicos, fotos e relatos recebidos diretamente. Não existe formulário de envio neste site e nenhum dado de contato é coletado ou publicado.
+Os casos são levantados e cadastrados **manualmente pela equipe do projeto**, a partir de registros públicos, fotos e relatos recebidos pelo [formulário externo do Tally](https://tally.so/r/WJzy6R) ou pelos canais do projeto. O envio não abre protocolo oficial nem publica o caso automaticamente.
 
 Cada ficha é revisada antes de entrar no ar. Quando um caso é confirmado, a equipe registra a foto, a localização, o ofício enviado e acompanha o prazo de resposta.
 
@@ -29,7 +29,7 @@ A prefeitura, que é o Poder Executivo, executa obras, serviços e compras. A C�
 
 ## Dados e privacidade
 
-Os casos são publicados **sem nome e sem contato** de quem relatou. As fotos são revisadas antes da publicação e os metadados do aparelho são removidos. Não há comentários de usuários no site.
+Os casos publicados não exibem o nome nem o contato de quem relatou. O formulário é hospedado pelo Tally, um serviço externo; as respostas ficam sujeitas às regras da plataforma e são vistas pela equipe do projeto. Não inclua dados pessoais de terceiros. A equipe revisa as informações antes de decidir se um resumo será publicado. As fotos também são revisadas e os metadados do aparelho são removidos. Não há comentários de usuários no site.
 
 ## Fontes e correções
 
