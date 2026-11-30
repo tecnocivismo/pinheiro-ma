@@ -83,7 +83,7 @@ function rodape() {
   return `<footer><div class="wrap">
   <div><strong>Mapa Cidadão Pinheiro</strong> · projeto cidadão independente.<br>
   Não substitui os canais oficiais da prefeitura.</div>
-  <nav><div class="wrap"><a href="https://leis.sivaldodavi.com.br" target="_blank" rel="noopener">Site de leis</a><a href="/como-funciona/">Como funciona</a></div></nav>
+  <nav><div class="wrap"><a href="https://leis-pinheiro-ema.pages.dev" target="_blank" rel="noopener">Site de leis</a><a href="/como-funciona/">Como funciona</a></div></nav>
 </div></footer>`;
 }
 

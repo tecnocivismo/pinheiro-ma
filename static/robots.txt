@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mapa-cidadao.sivaldodavi.com.br/sitemap.xml
-Sitemap: https://mapa-cidadao.sivaldodavi.com.br/sitemap-casos.xml
+Sitemap: https://pinheiro-ma.pages.dev/sitemap.xml
+Sitemap: https://pinheiro-ma.pages.dev/sitemap-casos.xml

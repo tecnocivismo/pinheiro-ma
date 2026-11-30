@@ -3,7 +3,7 @@
 # Este arquivo é a fonte de verdade dos bindings: bindings criados só no painel
 # são sobrescritos a cada deploy.
 
-name = "mapa-cidadao"
+name = "pinheiro-ma"
 compatibility_date = "2026-11-01"
 pages_build_output_dir = "public"
 

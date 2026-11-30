@@ -33,5 +33,5 @@
 
   <line x1="80" y1="490" x2="1120" y2="490" stroke="#3A3A36" stroke-width="2"/>
   <text x="80" y="545" font-family="Inter, Arial, sans-serif" font-size="19" fill="#A4A194"><tspan fill="#EAE6DF" font-weight="bold">Problemas, indicações e ações</tspan> em um só lugar</text>
-  <text x="1120" y="545" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="19" fill="#A4A194">mapa-cidadao.sivaldodavi.com.br</text>
+  <text x="1120" y="545" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="19" fill="#A4A194">pinheiro-ma.pages.dev</text>
 </svg>
