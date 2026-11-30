@@ -34,6 +34,7 @@ function head({ title, desc, canonical, image, tipo }) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1C1C1A">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${esc(canonical)}">
@@ -53,7 +54,7 @@ function head({ title, desc, canonical, image, tipo }) {
 <meta name="twitter:image" content="${esc(image)}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="/css/main.css">
 </head>`;
@@ -65,12 +66,7 @@ function cabecalho() {
 </div></div>
 <header class="mast"><div class="wrap"><div>
   <a class="brand" href="/" style="display:flex;align-items:center;gap:12px">
-    <svg width="46" height="46" viewBox="0 0 48 48" aria-hidden="true">
-      <path d="M24 2C15 2 8 9 8 18c0 12 16 28 16 28s16-16 16-28C40 9 33 2 24 2z" fill="#d2432a"/>
-      <rect x="17" y="10" width="14" height="14" fill="#faf6ec"/>
-      <path d="M17 17h14M24 10v14" stroke="#1c1a16" stroke-width="1.3"/>
-      <circle cx="24" cy="17" r="2.4" fill="#2d7650"/>
-    </svg>
+    <img src="/brand-mapa-pinheiro.svg" width="46" height="46" alt="">
     <span>Mapa <em>Cidadão</em><small>Pinheiro · MA</small></span>
   </a>
   <div class="tagline">Mapeie, cobre, resolva. A cidade visível para todos.</div>

@@ -108,7 +108,7 @@ MC.criarMapa = function (container, opts) {
     map.setView([lat, lng], 16);
     var p = { codigo: "", titulo: titulo || "", bairro: "", data_relato: "", status: "nao", lat: lat, lng: lng };
     L.circleMarker([lat, lng], {
-      radius: 11, color: "#1c1a16", weight: 2, fillColor: "#d2432a", fillOpacity: 1
+      radius: 11, color: "#1C1C1A", weight: 2, fillColor: "#EAE6DF", fillOpacity: 1
     }).addTo(map).bindPopup('<div class="map-popup"><h4>' + MC.esc(titulo || "Caso") + '</h4></div>');
     return p;
   }

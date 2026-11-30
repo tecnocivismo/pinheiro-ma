@@ -1,9 +1,9 @@
 /* Utilitários compartilhados do Mapa Cidadão. */
 window.MC = (function () {
   var STATUS = {
-    nao: { l: "Não notificado", st: "st-nao", bg: "bg-nao", color: "#d2432a", text: "#fff" },
-    notif: { l: "Notificado", st: "st-notif", bg: "bg-notif", color: "#dd9415", text: "#1c1a16" },
-    resolvido: { l: "Resolvido", st: "st-resolvido", bg: "bg-resolvido", color: "#2d7650", text: "#fff" }
+    nao: { l: "Não notificado", st: "st-nao", bg: "bg-nao", color: "#EAE6DF", text: "#1C1C1A" },
+    notif: { l: "Notificado", st: "st-notif", bg: "bg-notif", color: "#ACA194", text: "#1C1C1A" },
+    resolvido: { l: "Resolvido", st: "st-resolvido", bg: "bg-resolvido", color: "#7F877D", text: "#1C1C1A" }
   };
 
   var EMOJI = {
@@ -61,9 +61,9 @@ window.MC = (function () {
   }
 
   function estadoOficio(o) {
-    if (o.resposta_data) return { key: "ok", label: "Respondido", color: "#2d7650" };
-    if (o.dias > o.prazo_dias) return { key: "atraso", label: "Sem resposta · prazo vencido", color: "#d2432a" };
-    return { key: "aguard", label: "Aguardando resposta", color: "#dd9415" };
+    if (o.resposta_data) return { key: "ok", label: "Respondido", color: "#7F877D" };
+    if (o.dias > o.prazo_dias) return { key: "atraso", label: "Sem resposta · prazo vencido", color: "#EAE6DF" };
+    return { key: "aguard", label: "Aguardando resposta", color: "#ACA194" };
   }
 
   function shareWhatsApp(url, texto) {
