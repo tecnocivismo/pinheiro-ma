@@ -4,7 +4,7 @@ Site do mapa colaborativo de problemas urbanos de Pinheiro/MA. É um site **some
 
 - **Hugo** para o HTML/CSS/JS estático
 - **Cloudflare Pages** para hospedagem e Functions
-- **D1** (banco `mapa-cidadao`, binding `DB`) como fonte de verdade
+- **D1** (banco `pinheiro-dados`, binding `DB`) como fonte de verdade
 - **R2** (binding `FOTOS`, bucket privado) para as fotos
 - **Leaflet + OpenStreetMap** para o mapa (sem chave)
 
@@ -47,22 +47,22 @@ O seed cria os 8 casos do mockup, ofícios, ações, opiniões e vínculos de ex
 Em um banco novo, crie as tabelas antes do seed (o script é idempotente):
 
 ```bash
-npx wrangler d1 execute mapa-cidadao --remote --file=sql/schema.sql
+npx wrangler d1 execute pinheiro-dados --remote --file=sql/schema.sql
 ```
 
 Depois carregue os exemplos:
 
 ```bash
 # remoto
-npx wrangler d1 execute mapa-cidadao --remote --file=sql/seed_exemplo.sql
+npx wrangler d1 execute pinheiro-dados --remote --file=sql/seed_exemplo.sql
 # local
-npx wrangler d1 execute mapa-cidadao --local --file=sql/seed_exemplo.sql
+npx wrangler d1 execute pinheiro-dados --local --file=sql/seed_exemplo.sql
 ```
 
 Para remover os exemplos:
 
 ```bash
-npx wrangler d1 execute mapa-cidadao --remote --file=sql/limpar_exemplos.sql
+npx wrangler d1 execute pinheiro-dados --remote --file=sql/limpar_exemplos.sql
 ```
 
 Os dados de exemplo estão marcados como exemplo apenas no SQL. No site eles aparecem como casos normais. Eles não incluem fotos: o layout usa um marcador por categoria até você cadastrar imagens reais.
@@ -119,7 +119,7 @@ O card do site é gerado a partir de `scripts/og-card.svg`:
 - Build command: `hugo --minify`
 - Output directory: `public`
 - Variável `HUGO_VERSION=0.170.1`
-- Bindings do projeto: `DB` (D1 `mapa-cidadao`) e `FOTOS` (R2) — declarados no `wrangler.toml`, não no painel
+- Bindings do projeto: `DB` (D1 `pinheiro-dados`) e `FOTOS` (R2) — declarados no `wrangler.toml`, não no painel
 
 O domínio previsto é `mapa-cidadao.sivaldodavi.com.br`; o DNS é configurado no painel do Cloudflare, fora deste repositório.
 
