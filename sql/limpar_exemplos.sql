@@ -1,5 +1,12 @@
--- Remove os 8 casos de exemplo e tudo que está ligado a eles.
+-- Remove os 8 casos de exemplo, seus vínculos e ações fictícias
+-- identificadas pela fonte reservada exemplo.invalid.
 -- Não toca nas tabelas de leis (materia, vereador, proposicoes etc.).
+
+DELETE FROM mapa_opinioes
+ WHERE acao_id IN (SELECT id FROM mapa_acoes
+                    WHERE fonte_url LIKE 'https://exemplo.invalid/%');
+DELETE FROM mapa_acoes
+ WHERE fonte_url LIKE 'https://exemplo.invalid/%';
 
 DELETE FROM mapa_opinioes
  WHERE problema_id IN (SELECT id FROM mapa_problemas WHERE codigo IN
