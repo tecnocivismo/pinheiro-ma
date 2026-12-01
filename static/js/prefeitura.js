@@ -37,7 +37,7 @@
   }
 
   function labelAcao(a) {
-    if (ehComunicado(a)) return "Comunicado da fonte";
+    if (ehComunicado(a)) return "Comunicado do prefeito";
     var st = a.status;
     return st === "concluida" ? "Concluída" : st === "andamento" ? "Em andamento" : "Anunciada";
   }
@@ -62,13 +62,18 @@
           }).join(" ")
         : "Nenhuma opinião registrada até agora.";
       var comunicado = ehComunicado(a);
-      var rotuloFato = comunicado ? "Comunicado da fonte:" : "Fato:";
+      var rotuloFato = comunicado ? "Comunicado:" : "Fato:";
+      var fonte = a.fonte_url
+        ? comunicado
+          ? '<p class="acao-fonte">Fonte: comunicado publicado no site pessoal do prefeito · <a href="' + MC.esc(a.fonte_url) + '" target="_blank" rel="noopener">ver publicação original ↗</a></p>'
+          : '<a class="ref" href="' + MC.esc(a.fonte_url) + '" target="_blank" rel="noopener">' + MC.esc(a.fonte_nome || "fonte") + ' ↗</a>'
+        : "";
       return '<article class="acao">' +
         '<div class="acao-top"><span class="stamp ' + cor + '">' + labelAcao(a) + '</span>' +
         '<span class="meta">' + MC.fmtData(a.data) + ' · ' + MC.esc(a.tipo) + ' · ' + MC.esc(a.esfera) + '</span></div>' +
         '<h3>' + MC.esc(a.titulo) + '</h3>' +
         '<p class="fato"><b>' + rotuloFato + '</b> ' + MC.esc(a.fato || "") +
-        (a.fonte_url ? ' <a class="ref" href="' + MC.esc(a.fonte_url) + '" target="_blank" rel="noopener">' + MC.esc(a.fonte_nome || "fonte") + ' ↗</a>' : "") + '</p>' +
+        '</p>' + fonte +
         (a.versao_prefeitura ? '<p class="fato"><b>Versão da prefeitura:</b> ' + MC.esc(a.versao_prefeitura) + '</p>' : "") +
         '<div class="lado"><b>Opiniões de moradores</b><p>' + opin + '</p></div>' +
         (a.proximos_passos ? '<p class="falta"><b>Próximos passos:</b> ' + MC.esc(a.proximos_passos) + '</p>' : "") +

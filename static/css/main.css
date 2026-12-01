@@ -171,6 +171,8 @@ h3.sec{font:700 22px var(--serif);margin:0 0 4px}
 .acao h3{font:700 22px/1.2 var(--serif);margin:8px 0}
 .acao-top{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .fato{margin:8px 0;font-size:15px}
+.acao-fonte{font-size:12px;color:var(--mute);margin:6px 0 0}
+.acao-fonte a{color:inherit;text-underline-offset:2px}
 .lado{border:1px solid var(--ink);background:var(--card);padding:12px;margin:12px 0}
 .lado b{font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
 .lado p{margin:6px 0 0;font-size:14.5px}
