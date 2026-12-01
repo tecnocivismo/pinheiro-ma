@@ -32,12 +32,21 @@
     return "st-cam";
   }
 
-  function labelAcao(st) {
+  function ehComunicado(a) {
+    return (a.fonte_nome || "").indexOf("comunicado; não verificado") !== -1;
+  }
+
+  function labelAcao(a) {
+    if (ehComunicado(a)) return "Comunicado da fonte";
+    var st = a.status;
     return st === "concluida" ? "Concluída" : st === "andamento" ? "Em andamento" : "Anunciada";
   }
 
   function renderAcoes() {
-    var lista = acoes.filter(function (a) { return !filtroAcao || a.status === filtroAcao; });
+    var lista = acoes.filter(function (a) {
+      if (filtroAcao === "comunicado") return ehComunicado(a);
+      return !filtroAcao || (!ehComunicado(a) && a.status === filtroAcao);
+    });
     if (!lista.length) {
       $("acoes-lista").innerHTML = '<p class="empty">Nenhuma ação registrada com esse filtro.</p>';
       return;
@@ -52,11 +61,13 @@
             return MC.esc(o.texto) + (o.data ? ' <span style="color:var(--mute);font-size:12px">(' + MC.fmtData(o.data) + ')</span>' : "");
           }).join(" ")
         : "Nenhuma opinião registrada até agora.";
+      var comunicado = ehComunicado(a);
+      var rotuloFato = comunicado ? "Comunicado da fonte:" : "Fato:";
       return '<article class="acao">' +
-        '<div class="acao-top"><span class="stamp ' + cor + '">' + labelAcao(a.status) + '</span>' +
+        '<div class="acao-top"><span class="stamp ' + cor + '">' + labelAcao(a) + '</span>' +
         '<span class="meta">' + MC.fmtData(a.data) + ' · ' + MC.esc(a.tipo) + ' · ' + MC.esc(a.esfera) + '</span></div>' +
         '<h3>' + MC.esc(a.titulo) + '</h3>' +
-        '<p class="fato"><b>Fato:</b> ' + MC.esc(a.fato || "") +
+        '<p class="fato"><b>' + rotuloFato + '</b> ' + MC.esc(a.fato || "") +
         (a.fonte_url ? ' <a class="ref" href="' + MC.esc(a.fonte_url) + '" target="_blank" rel="noopener">' + MC.esc(a.fonte_nome || "fonte") + ' ↗</a>' : "") + '</p>' +
         (a.versao_prefeitura ? '<p class="fato"><b>Versão da prefeitura:</b> ' + MC.esc(a.versao_prefeitura) + '</p>' : "") +
         '<div class="lado"><b>Opiniões de moradores</b><p>' + opin + '</p></div>' +
