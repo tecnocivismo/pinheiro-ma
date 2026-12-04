@@ -121,7 +121,7 @@ O card do site é gerado a partir de `scripts/og-card.svg`:
 - Variável `HUGO_VERSION=0.170.1`
 - Bindings do projeto: `DB` (D1 `pinheiro-dados`) e `FOTOS` (R2) — declarados no `wrangler.toml`, não no painel
 
-O site é publicado em <https://pinheiro-ma.pages.dev/> pelo projeto Cloudflare Pages `pinheiro-ma`.
+O site é publicado em <https://mapa-cidadao.tecnocivismo.com.br/> pelo projeto Cloudflare Pages `pinheiro-ma`.
 
 ## Limitações conhecidas
 
