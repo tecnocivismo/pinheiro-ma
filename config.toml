@@ -6,7 +6,7 @@ disableKinds = ["taxonomy", "term", "rss"]
 
 [params]
   descricao = "Mapa colaborativo dos problemas urbanos de Pinheiro/MA: cada caso com foto, localização, ofícios enviados, indicações da Câmara e ações da prefeitura."
-  leisBase = "https://leis-pinheiro-ema.pages.dev"
+  leisBase = "https://leis.tecnocivismo.com.br"
 
 [markup]
   [markup.goldmark]

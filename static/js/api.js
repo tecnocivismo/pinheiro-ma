@@ -11,7 +11,7 @@ window.MC = (function () {
     "Iluminação": "💡", "Segurança": "🚸", "Meio Ambiente": "🌳", "Outros": "📍"
   };
 
-  var LEIS = window.MC_LEIS || "https://leis-pinheiro-ema.pages.dev";
+  var LEIS = window.MC_LEIS || "https://leis.tecnocivismo.com.br";
 
   function getJSON(url) {
     return fetch(url, { headers: { Accept: "application/json" } }).then(function (r) {
